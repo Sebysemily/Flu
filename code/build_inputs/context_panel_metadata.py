@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+from functools import lru_cache
 import re
 
 from build_inputs.process_raw_to_segments import (
@@ -16,117 +18,57 @@ PANEL_COLUMNS = [
     "country", "province", "expected_role",
 ]
 
+DEFAULT_ECOLOGICAL_GROUPS_CSV = "config/host_ecological_groups.csv"
+
 # ---------------------------------------------------------------------------
-# Host-type classification
+# Host-type classification (literal species lookup from curated CSV)
 # ---------------------------------------------------------------------------
 
-# Known non-avian mammal host compact keys (lowercase alphanumeric only)
-_MAMMAL_HOST_KEYS: frozenset[str] = frozenset({
-    # Pinnipeds
-    "sealion", "southamericansealion", "southamericanfurseal", "southernsealion",
-    "otariaflavescens", "arctocephalusaustralis",
-    "elephantseal", "southernelephantseal", "pinniped",
-    # Cetaceans
-    "dolphin", "porpoise", "burmeistersporpoise",
-    # Mustelids / otters
-    "marineotter", "riverotter", "chungungo",
-    # Felids / other carnivores / mammals
-    "feline", "lion", "nasuanasua", "mink",
-})
 
-# Substrings that, when found inside the compact host key, indicate avian
-_AVIAN_KEYWORDS: frozenset[str] = frozenset({
-    "bird", "avian", "chicken", "duck", "turkey", "goose", "gull", "eagle",
-    "hawk", "owl", "tern", "pelican", "vulture", "crow", "raven", "swan",
-    "teal", "mallard", "wigeon", "merganser", "pheasant", "pigeon", "heron",
-    "cormorant", "gannet", "albatross", "penguin", "skua", "petrel", "booby",
-    "frigatebird", "condor", "falcon", "parrot", "ibis", "oystercatcher",
-    "skimmer", "grebe", "grabe", "curlew", "whimbrel", "sanderling", "plover",
-    "stork", "caracara", "eider", "brant", "shoveler", "gadwall", "scaup",
-    "goldeneye", "flamingo", "quail", "dove", "cuckoo", "kingfisher",
-    "swift", "swallow", "finch", "sparrow", "warbler", "thrush", "starling",
-    "magpie", "blackbird", "coot", "crane", "kite", "harrier", "osprey",
-    "kestrel", "merlin", "lark", "pipit", "wagtail", "murre", "puffin",
-    "razorbill", "guillemot", "auklet", "murrelet", "kittiwake", "jaeger",
-    "noddy", "tropicbird", "shearwater", "fulmar", "prion", "poultry",
-    "backyard", "wildbird", "seabird", "emu", "spoonbill", "hornero",
-    "guanay", "egret",
-})
-
-# First word of Latin binomials known to be avian genera (compact lowercase)
-_AVIAN_GENERA: frozenset[str] = frozenset({
-    # Cormorants / gannets / boobies / frigatebirds
-    "phalacrocorax", "morus", "sula", "fregata", "phaethon",
-    # Terns / gulls / skimmers
-    "thalasseus", "sterna", "onychoprion", "anous", "hydroprogne",
-    "larus", "leucophaeus", "chroicocephalus", "ichthyaetus", "rissa",
-    "rynchops",
-    # Pelicans / herons / ibis
-    "pelecanus", "ardea", "egretta", "nycticorax", "bubulcus", "threskiornis",
-    "platalea",
-    # Shorebirds / waders
-    "pluvialis", "calidris", "tringa", "numenius", "limosa", "arenaria",
-    "phalaropus", "charadrius",
-    # Tubenoses (petrels / shearwaters / albatrosses)
-    "procellaria", "ardenna", "puffinus", "fulmarus", "daption", "pterodroma",
-    "oceanites", "diomedea", "thalassarche", "macronectes",
-    # Ducks / geese / swans
-    "coscoroba", "cygnus", "dendrocygna", "anser", "branta", "chen",
-    "aythya", "bucephala", "mergus", "lophodytes", "oxyura",
-    # Galliformes / ratites
-    "gallus", "numida", "meleagris", "dromaius",
-    # Passerines / raptors / owls / others
-    "furnarius", "megascops", "buteogallus", "coragyps", "cathartes",
-    "buteo", "accipiter", "falco", "haliaeetus", "pandion",
-    "strix", "tyto", "otus",
-    "columba", "streptopelia", "zenaida",
-    "turdus", "sialia", "mimus", "sturnus",
-    "passer", "spizella", "zonotrichia", "setophaga",
-})
+@lru_cache(maxsize=8)
+def _load_ecological_groups_cached(csv_path: str) -> tuple[tuple[str, str], ...]:
+    mapping: dict[str, str] = {}
+    with open(csv_path, encoding="utf-8", newline="") as fh:
+        reader = csv.DictReader(fh)
+        for row in reader:
+            group = (row.get("Ecological_Group") or "").strip()
+            raw_species = row.get("Original_Species_from_GISAID") or ""
+            if not group:
+                continue
+            for item in raw_species.split(","):
+                species = item.strip().lower()
+                if not species:
+                    continue
+                if species in mapping and mapping[species] != group:
+                    raise ValueError(
+                        f"Conflicting ecological groups for species '{species}' in {csv_path}: "
+                        f"'{mapping[species]}' vs '{group}'"
+                    )
+                mapping[species] = group
+    return tuple(sorted(mapping.items()))
 
 
-def classify_host_type(host: str) -> str:
-    """Classify a host string into specific host groups."""
-    if not host or str(host).lower() in {"", "unknown", "na", "nan", "none", "avian", "bird", "environment"}:
+def load_ecological_groups_map(csv_path: str = DEFAULT_ECOLOGICAL_GROUPS_CSV) -> dict[str, str]:
+    """Load exact lowercase species -> Ecological_Group lookup table from CSV."""
+    return dict(_load_ecological_groups_cached(csv_path))
+
+
+def classify_host_type(
+    host: str,
+    eco_map: dict[str, str] | None = None,
+    unmapped: set[str] | None = None,
+) -> str:
+    """Classify a host string by exact literal match against the curated ecological-groups table."""
+    key = str(host or "").strip().lower()
+    if key in {"", "na", "nan", "none"}:
         return "?"
 
-    host_lower = host.lower()
-    
-    # Domesticated bird
-    if any(kw in host_lower for kw in ["chicken", "turkey", "gallus", "numida", "guineafowl", "pheasant", "poultry"]):
-        return "domesticated bird"
-        
-    # Wild bird
-    elif any(kw in host_lower for kw in [
-        "duck", "goose", "eider", "wigeon", "teal", "swan", "merganser", "shoveler", "scaup", "mallard", 
-        "gadwall", "goldeneye", "brant", "cygnus", "dendrocygna", "mergus", "coscoroba", "pelican", 
-        "booby", "gull", "tern", "pelecanus", "skimmer", "cormorant", "phalacrocorax", "frigatebird", 
-        "sterna", "thalasseus", "sula", "fregata", "penguin", "fulmar", "shearwater", "sanderling", 
-        "plover", "seabird", "puffinus", "calidris", "seagull", "vulture", "eagle", "owl", "hawk", 
-        "falcon", "caracara", "condor", "coragyps", "buteogallus", "skua", "megascops", "crow", "raven", 
-        "furnarius", "dromaius", "emu", "backyard_bird", "backyard bird", "wild_bird", "wild bird",
-        "strix", "tyto", "otus", "columba", "streptopelia", "zenaida", "turdus", "sialia", "mimus", "sturnus",
-        "passer", "spizella", "zonotrichia", "setophaga"
-    ]):
-        return "wild bird"
-        
-    # Domesticated mammal
-    elif any(kw in host_lower for kw in ["cow", "cattle", "bovine", "bos", "cat", "feline", "dog", "canine", "mink", "swine", "pig", "sus"]):
-        return "domesticated mammal"
-        
-    # Wild mammal
-    elif any(kw in host_lower for kw in [
-        "sea_lion", "sea lion", "pinniped", "dolphin", "porpoise", "elephant_seal", "elephant seal", 
-        "fur_seal", "fur seal", "marine_otter", "otter", "otaria", "chungungo", "seal", "arctocephalus", 
-        "lion", "nasua", "coati", "fox", "vulpes", "bear", "ursus", "skunk", "racoon", "raccoon", "procyon", 
-        "mustela", "martes", "puma", "leopard", "tiger", "panthera"
-    ]):
-        return "wild mammal"
-        
-    # If "human", map to "?"
-    elif any(kw in host_lower for kw in ["human", "homo", "person", "patient"]):
-        return "?"
+    lookup = eco_map if eco_map is not None else load_ecological_groups_map()
+    if key in lookup:
+        return lookup[key]
 
+    if unmapped is not None:
+        unmapped.add(key)
     return "?"
 
 
@@ -172,13 +114,15 @@ def build_gisaid_context_rows(
     local_epi_isls: set[str],
     human_epi_isls: frozenset[str] = frozenset(),
     avian_epi_isls: frozenset[str] = frozenset(),
+    eco_map: dict[str, str] | None = None,
+    unmapped_hosts: set[str] | None = None,
 ) -> list[dict[str, str]]:
     """One metadata row per GISAID EPI_ISL in the context FASTA (non-local isolates).
 
     host_type priority for each EPI_ISL:
-        1. In human_epi_isls  → 'human'
-        2. In avian_epi_isls  → 'avian'
-        3. classify_host_type(host) fallback
+        1. In human_epi_isls  → 'Human'
+        2. In avian_epi_isls  → exact lookup in curated ecological groups table
+        3. classify_host_type(host, eco_map) exact lookup
     """
     isolates_data = parse_context_isolates(context_fasta)
     complete_context, context_dates, context_places, context_types, context_provinces = (
@@ -198,11 +142,9 @@ def build_gisaid_context_rows(
             if epi_isl in human_epi_isls:
                 host_type = "Human"
             elif epi_isl in avian_epi_isls:
-                host_type = classify_host_type(host)
-                if host_type == "?":
-                    host_type = "Terrestrial Birds" # Fallback if forced avian but unknown group
+                host_type = classify_host_type(host, eco_map=eco_map, unmapped=unmapped_hosts)
             else:
-                host_type = classify_host_type(host)
+                host_type = classify_host_type(host, eco_map=eco_map, unmapped=unmapped_hosts)
 
             final_province = province
             final_role = role

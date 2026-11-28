@@ -65,7 +65,7 @@ Main Outputs
 - QC (Nextclade Discarded Sequences): `results/qc_metrics/nextclade/HA_eliminated.csv`
 - QC (MAFFT Trim/Gap Discarded): `results/qc_metrics/trim_gap_n/{segment}_eliminated.csv`
 - RTT Panel: `data/phylogeny/rtt/panel_main_concat.filtered.nwk` (tip list = pruned panel)
-- Ecological Groups and Reassortments: Classification files in `results/clasifications_ecological_groups.csv` and outlier details in `results/possible_reassortants_ignored.csv`.
+- Ecological Groups and Reassortments: Curated literal host-to-ecological-group table in `config/host_ecological_groups.csv` (consumed directly by `build_h5n1_context_metadata`), and per-segment ignored/outlier details in `results/ignored_in_per_segment.csv`.
 
 Global Parameters
 -----------------

@@ -42,7 +42,6 @@ ALL_VALIDATION_TARGETS = [
     "metadata/beast/metadata_beast.tsv",
     "results/phylogeny/flu_mut/flumut_report_markers.tsv",
     "results/phylogeny/flu_mut/flumut_report_mutations.tsv",
-    "results/clasifications_ecological_groups.csv",
     "results/ignored_in_per_segment.csv",
     "results/qc_metrics/qc_eliminated_sequences.csv",
     "results/beast/final_run/run.done",

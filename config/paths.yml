@@ -8,6 +8,7 @@
 # -----------------------------
 mira_base_dir: ""
 flu_filtrado: "metadata/flu_filtrado.csv"
+host_ecological_groups: "config/host_ecological_groups.csv" # curated literal species -> ecological group mapping table
 context_base: "metadata/context_base.csv" #metadata extracted from epi_set header from samples not assembled in house
 context_fasta_raw: "data/context/gisaid_epiflu_sequence.fasta" # all fasta from epi_set not assembed in house
 context_dir: "data/context" #also used for complete epi_set input as ecuadorian samples can be retrieved from it

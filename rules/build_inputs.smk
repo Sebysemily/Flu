@@ -2,6 +2,7 @@ import glob
 import os
 
 FILTRADO_CSV = config.get("flu_filtrado", "metadata/flu_filtrado.csv")
+HOST_ECOLOGICAL_GROUPS = config.get("host_ecological_groups", "config/host_ecological_groups.csv")
 DATA_PHYLOGENY = config.get("data_phylogeny", "data/phylogeny")
 PHYLO_SEGMENTS = ["PB2", "PB1", "PA", "HA", "NP", "NA", "MP", "NS"]
 MAIN_PANEL_METADATA = "metadata/H5N1_context.csv"
@@ -153,6 +154,7 @@ rule genoflu_results_to_metadata:
 rule build_h5n1_context_metadata:
     input:
         flu_filtrado=FILTRADO_CSV,
+        ecological_groups=HOST_ECOLOGICAL_GROUPS,
         context_fasta=CONTEXT_FASTA_RAW,
         genoflu_context="metadata/genoflu_results.tsv",
         genoflu_ecuador_done="metadata/genoflu_results.done",
@@ -169,6 +171,7 @@ rule build_h5n1_context_metadata:
         python code/build_inputs/build_h5n1_context_metadata.py \
             --context-fasta {input.context_fasta} \
             --flu-filtrado {input.flu_filtrado} \
+            --ecological-groups {input.ecological_groups} \
             --genoflu-context-results {input.genoflu_context} \
             --ecuador-date-source {params.ecuador_date_source} \
             --context-base-out {output.context_base} \
@@ -193,18 +196,4 @@ rule plot_flu_lineage:
         mkdir -p $(dirname {output.plot})
         Rscript {params.script} {input.metadata} {output.plot}
         test -s {output.rds}
-        """
-
-rule export_summary_tables:
-    input:
-        metadata="metadata/H5N1_context.csv"
-    output:
-        out_eco="results/clasifications_ecological_groups.csv"
-    conda:
-        "../envs/01_ml_trees.yml"
-    shell:
-        """
-        python code/build_inputs/export_summary_tables.py \
-            --metadata {input.metadata} \
-            --out_eco {output.out_eco}
         """

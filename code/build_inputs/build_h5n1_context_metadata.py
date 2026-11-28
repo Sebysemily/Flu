@@ -14,9 +14,11 @@ if _CODE_DIR not in sys.path:
     sys.path.insert(0, _CODE_DIR)
 
 from build_inputs.context_panel_metadata import (  # noqa: E402
+    DEFAULT_ECOLOGICAL_GROUPS_CSV,
     PANEL_COLUMNS,
     build_gisaid_context_rows,
     classify_host_type,
+    load_ecological_groups_map,
     read_epi_isls_from_fasta,
 )
 from build_inputs.genoflu_parse import (  # noqa: E402
@@ -94,6 +96,8 @@ def build_panel_rows(
     date_source: str,
     human_epi_isls: frozenset[str] = frozenset(),
     avian_epi_isls: frozenset[str] = frozenset(),
+    eco_map: dict[str, str] | None = None,
+    unmapped_hosts: set[str] | None = None,
 ) -> list[dict[str, str]]:
     local_epi_isls = set()
     if "EPI_ISL" in filtrado_df.columns:
@@ -112,10 +116,17 @@ def build_panel_rows(
 
     for row in ecuador_rows:
         row["host"] = epi_to_host.get(row["file_name"], "unknown")
-        row["host_type"] = classify_host_type(row["host"])
+        row["host_type"] = classify_host_type(
+            row["host"], eco_map=eco_map, unmapped=unmapped_hosts
+        )
 
     context_rows = build_gisaid_context_rows(
-        context_fasta, local_epi_isls, human_epi_isls, avian_epi_isls
+        context_fasta,
+        local_epi_isls,
+        human_epi_isls,
+        avian_epi_isls,
+        eco_map=eco_map,
+        unmapped_hosts=unmapped_hosts,
     )
 
     panel_rows = dedupe_metadata_rows(ecuador_rows + context_rows)
@@ -148,11 +159,20 @@ def main() -> None:
     parser.add_argument("--ecuador-date-source", default="collection")
     parser.add_argument("--context-base-out", default="metadata/context_base.csv")
     parser.add_argument("--metadata-out", default="metadata/H5N1_context.csv")
+    parser.add_argument(
+        "--ecological-groups",
+        default=DEFAULT_ECOLOGICAL_GROUPS_CSV,
+        help="Curated CSV mapping Ecological_Group to literal species names",
+    )
     parser.add_argument("--human-fasta", default="",
                         help="FASTA with human-host sequences (EPI_ISLs → host_type=human)")
     parser.add_argument("--avian-fasta", default="",
                         help="FASTA with avian-only sequences (EPI_ISLs → host_type=avian)")
     args = parser.parse_args()
+
+    eco_map = load_ecological_groups_map(args.ecological_groups)
+    unmapped_hosts: set[str] = set()
+    print(f"Loaded {len(eco_map)} literal species mappings from {args.ecological_groups}")
 
     human_epi_isls = read_epi_isls_from_fasta(args.human_fasta)
     avian_epi_isls = read_epi_isls_from_fasta(args.avian_fasta)
@@ -162,7 +182,12 @@ def main() -> None:
     local_epi_isls = set(filtrado_df["EPI_ISL"].dropna().str.strip()) if "EPI_ISL" in filtrado_df.columns else set()
 
     context_rows = build_gisaid_context_rows(
-        args.context_fasta, local_epi_isls, human_epi_isls, avian_epi_isls
+        args.context_fasta,
+        local_epi_isls,
+        human_epi_isls,
+        avian_epi_isls,
+        eco_map=eco_map,
+        unmapped_hosts=unmapped_hosts,
     )
     write_panel_csv(context_rows, args.context_base_out)
 
@@ -173,9 +198,21 @@ def main() -> None:
     )
 
     panel_rows = build_panel_rows(
-        args.context_fasta, filtrado_df, args.ecuador_date_source,
-        human_epi_isls, avian_epi_isls,
+        args.context_fasta,
+        filtrado_df,
+        args.ecuador_date_source,
+        human_epi_isls,
+        avian_epi_isls,
+        eco_map=eco_map,
+        unmapped_hosts=unmapped_hosts,
     )
+
+    if unmapped_hosts:
+        print(
+            f"[WARNING] {len(unmapped_hosts)} host(s) not found in {args.ecological_groups} "
+            f"(assigned '?'): {', '.join(sorted(unmapped_hosts))}",
+            file=sys.stderr,
+        )
 
     filtrado_by_epi = {
         str(row["EPI_ISL"]).strip(): row

@@ -4,7 +4,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
-from matplotlib.colors import ListedColormap, BoundaryNorm
+import matplotlib.patheffects as pe
+from matplotlib.colors import ListedColormap, BoundaryNorm, to_rgba
 import matplotlib.lines as mlines
 
 CRITICAL_MARKERS = [
@@ -15,11 +16,20 @@ CRITICAL_MARKERS = [
 ]
 
 GEO_COLOR_MAP = {
-    "flu_costa": "#FF0000",   
+    "flu_costa": "#8B0000",   # Dark Red (matches panel_type_colors in tree_aesthetics.R)
     "flu_sierra": "#00008B",
     "flu_amazonia": "#008000",
     "Peru": "#A34700",
     "Chile": "#1E88E5",
+    "Argentina": "#29B6F6",
+    "Uruguay": "#00897B",
+    "Brazil": "#FDD835",
+    "Colombia": "#E91E63",
+    "Venezuela": "#8D6E63",
+    "Bolivia": "#5E35B1",
+    "Antarctica": "#B0BEC5",
+    "Falkland Islands": "#CCCCCC",
+    "USA": "#B3B3B3",
     "default_accent": "#E11D48"
 }
 
@@ -79,8 +89,29 @@ def main():
     
     ecuador_ids = ecuador_sierra + ecuador_costa + ecuador_amazonia + ecuador_other
     
-    avian_ancestors = ["EPI_ISL_20359491", "EPI_ISL_17660072", "EPI_ISL_17777528", "EPI_ISL_18054500", "EPI_ISL_19781426"]
-    sa_mammals = meta_valid[(meta_valid['host_type'].str.contains('mammal', case=False, na=False)) & (meta_valid['country'] != 'USA') & (meta_valid['country'] != 'Ecuador')].index.tolist()
+    # Closest Peruvian avian sister samples corresponding to the BEAST MCC introduction nodes:
+    # - Jump 1 (node 241, Peru | dom. bird -> Sierra): EPI_ISL_17660070 (chicken, 2022-11-11)
+    # - Jump 2 (node 452, Peru | wild bird -> Coastal): EPI_ISL_20359491 (Phalacrocorax bougainvillii, 2023-02-20)
+    # - Jump 3 (node 463, Peru | wild bird -> Coastal): EPI_ISL_17777533 (peruvian_booby, 2023-04-12)
+    # - Jump 4 (node 469, Peru | wild bird -> Coastal): EPI_ISL_17777529 (peruvian_booby sister tip, 2023-03-17)
+    # - Jumps 5+6 (node 484, Peru | dom. bird -> Sierra & Coastal): EPI_ISL_17805992 (chicken, 2022-12-03)
+    avian_ancestors = [
+        "EPI_ISL_17660070",
+        "EPI_ISL_20359491",
+        "EPI_ISL_17777533",
+        "EPI_ISL_17777529",
+        "EPI_ISL_17805992"
+    ]
+    country_order = ["Peru", "Chile", "Argentina", "Uruguay", "Brazil"]
+    sa_mammals_df = meta_valid[
+        (meta_valid['host_type'].str.contains('mammal', case=False, na=False)) &
+        (meta_valid['country'] != 'USA') &
+        (meta_valid['country'] != 'Ecuador')
+    ].copy()
+    sa_mammals_df['_country_rank'] = sa_mammals_df['country'].apply(
+        lambda c: (country_order.index(c), c) if c in country_order else (len(country_order), str(c))
+    )
+    sa_mammals = sa_mammals_df.sort_values('_country_rank', kind='stable').index.tolist()
     jump_ids = avian_ancestors + sa_mammals
     
     seen = set()
@@ -93,7 +124,8 @@ def main():
         
     available_markers = [m for m in CRITICAL_MARKERS if m in df_muts.columns]
 
-    cmap_colors = ['#F8FAFC', '#CBD5E1', '#1D4ED8'] 
+    missing_alpha = 0.16
+    cmap_colors = ['#FFFFFF', to_rgba('#CBD5E1', alpha=missing_alpha), '#1D4ED8'] 
     
     state_matrix = pd.DataFrame(0, index=all_ids, columns=available_markers)
     val_matrix = df_muts.loc[all_ids, available_markers].copy()
@@ -148,22 +180,23 @@ def main():
         label = col.replace(":", "\n")
         ax.text(j, n_rows + 1.0, label, ha='center', va='center', fontsize=55, color='#1F2933', fontweight='bold')
 
-    ax.plot([LEFT_B, LEFT_B], [-0.5, n_rows - 0.5], color='black', linewidth=0.5, clip_on=False, zorder=5) 
+    grid_lw = 1.5
+    ax.plot([LEFT_B, LEFT_B], [-0.5, n_rows - 0.5], color='black', linewidth=grid_lw, clip_on=False, zorder=5) 
     # Extended right wall down to +2.5
-    ax.plot([n_cols - 0.5, n_cols - 0.5], [-0.5, n_rows + 2.5], color='black', linewidth=0.5, clip_on=False, zorder=5) 
+    ax.plot([n_cols - 0.5, n_cols - 0.5], [-0.5, n_rows + 2.5], color='black', linewidth=grid_lw, clip_on=False, zorder=5) 
 
     ax.plot([LEFT_B, n_cols - 0.5], [-0.65, -0.65], color='black', linewidth=8, clip_on=False, zorder=7)
     ax.plot([LEFT_B, n_cols - 0.5], [-2.5, -2.5], color='black', linewidth=8, clip_on=False, zorder=7)
 
     for r in range(n_rows + 1):
-        ax.plot([LEFT_B, n_cols - 0.5], [r - 0.5, r - 0.5], color='black', linewidth=0.5, clip_on=False, zorder=4)
+        ax.plot([LEFT_B, n_cols - 0.5], [r - 0.5, r - 0.5], color='black', linewidth=grid_lw, clip_on=False, zorder=4)
         
     # Bottom closing line moved to +2.5
-    ax.plot([-0.5, n_cols - 0.5], [n_rows + 2.5, n_rows + 2.5], color='black', linewidth=0.5, clip_on=False, zorder=4)
+    ax.plot([-0.5, n_cols - 0.5], [n_rows + 2.5, n_rows + 2.5], color='black', linewidth=grid_lw, clip_on=False, zorder=4)
         
     # Vertical grid extending down to +2.5
     for c in range(n_cols):
-        ax.plot([c - 0.5, c - 0.5], [-0.5, n_rows + 2.5], color='black', linewidth=0.5, clip_on=False, zorder=4)
+        ax.plot([c - 0.5, c - 0.5], [-0.5, n_rows + 2.5], color='black', linewidth=grid_lw, clip_on=False, zorder=4)
 
     ax.text((LEFT_B - 0.5) / 2.0, -1.4, "Sample", ha='center', va='center', fontsize=70, fontweight='bold', color='#1F2933')
     ax.text((n_cols - 1) / 2.0, -1.4, "Mutation Panel", ha='center', va='center', fontsize=80, fontweight='bold', color='#1F2933')
@@ -177,7 +210,9 @@ def main():
         rect = mpatches.Rectangle((LEFT_B, i - 0.5), width, 1.0, color=h_color, alpha=0.30, clip_on=False, zorder=0)
         ax.add_patch(rect)
         
-        ax.text(-0.7, i + 0.05, sample, ha='right', va='center', fontsize=40, color=g_color, fontweight='bold', clip_on=False, zorder=3)
+        txt = ax.text(-0.7, i + 0.05, sample, ha='right', va='center', fontsize=40, color=g_color, fontweight='bold', clip_on=False, zorder=3)
+        if g_color == GEO_COLOR_MAP['Brazil']:
+            txt.set_path_effects([pe.withStroke(linewidth=3.0, foreground='#333333'), pe.Normal()])
         
         if sample in avian_ancestors:
             ax.text(-0.4, i + 0.28, "*", ha='center', va='center', fontsize=85, color='red', fontweight='bold', clip_on=False, zorder=6)
@@ -190,13 +225,17 @@ def main():
     ax.set_yticks([]) 
     ax.axis('off') 
 
-    geo_handles = [
-        mpatches.Patch(color='none', label='Ecuador (Andean)'),
-        mpatches.Patch(color='none', label='Ecuador (Coastal)'),
-        mpatches.Patch(color='none', label='Ecuador (Amazonian)'),
-        mpatches.Patch(color='none', label='Peru'),
-        mpatches.Patch(color='none', label='Chile')
+    geo_legend_entries = [
+        ('Ecuador (Andean)', GEO_COLOR_MAP['flu_sierra']),
+        ('Ecuador (Coastal)', GEO_COLOR_MAP['flu_costa']),
+        ('Ecuador (Amazonian)', GEO_COLOR_MAP['flu_amazonia']),
+        ('Peru', GEO_COLOR_MAP['Peru']),
+        ('Chile', GEO_COLOR_MAP['Chile']),
+        ('Argentina', GEO_COLOR_MAP['Argentina']),
+        ('Uruguay', GEO_COLOR_MAP['Uruguay']),
+        ('Brazil', GEO_COLOR_MAP['Brazil']),
     ]
+    geo_handles = [mpatches.Patch(color='none', label=lbl) for lbl, _ in geo_legend_entries]
     host_handles = [
         mpatches.Patch(color=HOST_COLOR_MAP['domesticated bird'], label='Domesticated Bird'),
         mpatches.Patch(color=HOST_COLOR_MAP['wild bird'], label='Wild Bird'),
@@ -206,16 +245,18 @@ def main():
         mlines.Line2D([], [], color='none', marker='*', markerfacecolor='red', markeredgecolor='none', markersize=80, label='Avian Intro. Ancestor'),
         mlines.Line2D([], [], color='none', marker='*', markerfacecolor='#F59E0B', markeredgecolor='none', markersize=80, label='Sea Lion'),
         mpatches.Patch(color='#1D4ED8', label='Target Mutation'),
-        mpatches.Patch(color='#F8FAFC', label='Baseline / WT'),
-        mpatches.Patch(color='#CBD5E1', label='Missing Data')
+        mpatches.Patch(facecolor='#FFFFFF', edgecolor='#CBD5E1', linewidth=1.5, label='Baseline / WT'),
+        mpatches.Patch(color='#CBD5E1', alpha=missing_alpha, label='Missing Data')
     ]
 
-    leg1 = ax.legend(handles=geo_handles, loc='upper center', bbox_to_anchor=(0.12, -0.01), ncol=2, frameon=False, fontsize=85, title="Location", title_fontproperties={'weight':'bold', 'size':80}, alignment='left', handlelength=0, handletextpad=0.1, columnspacing=0.6, labelspacing=0.05, borderpad=0.0)
-    for text, color in zip(leg1.get_texts(), [GEO_COLOR_MAP['flu_sierra'], GEO_COLOR_MAP['flu_costa'], GEO_COLOR_MAP['flu_amazonia'], GEO_COLOR_MAP['Peru'], GEO_COLOR_MAP['Chile']]):
+    leg1 = ax.legend(handles=geo_handles, loc='upper center', bbox_to_anchor=(0.17, -0.01), ncol=3, frameon=False, fontsize=85, title="Location", title_fontproperties={'weight':'bold', 'size':80}, alignment='left', handlelength=0, handletextpad=0.1, columnspacing=0.6, labelspacing=0.05, borderpad=0.0)
+    for text, (_, color) in zip(leg1.get_texts(), geo_legend_entries):
         text.set_color(color)
         text.set_fontweight('bold')
+        if color == GEO_COLOR_MAP['Brazil']:
+            text.set_path_effects([pe.withStroke(linewidth=4.0, foreground='#333333'), pe.Normal()])
     
-    leg2 = ax.legend(handles=host_handles, loc='upper center', bbox_to_anchor=(0.45, -0.01), ncol=1, frameon=False, fontsize=85, title="Host Type", title_fontproperties={'weight':'bold', 'size':80}, alignment='left', handletextpad=0.2, labelspacing=0.05, borderpad=0.0)
+    leg2 = ax.legend(handles=host_handles, loc='upper center', bbox_to_anchor=(0.49, -0.01), ncol=1, frameon=False, fontsize=85, title="Host Type", title_fontproperties={'weight':'bold', 'size':80}, alignment='left', handletextpad=0.2, labelspacing=0.05, borderpad=0.0)
     leg3 = ax.legend(handles=ast_handles, loc='upper center', bbox_to_anchor=(0.82, -0.01), ncol=2, frameon=False, fontsize=85, title="Markers", title_fontproperties={'weight':'bold', 'size':80}, alignment='left', handletextpad=0.2, columnspacing=0.6, labelspacing=0.05, borderpad=0.0)
     
     ax.add_artist(leg1)
@@ -225,9 +266,9 @@ def main():
     fig.subplots_adjust(bottom=0.15, left=0.05, top=0.95, right=0.95) 
     fig.savefig(args.out_png, bbox_inches='tight', bbox_extra_artists=(leg1, leg2, leg3), pad_inches=0.4, facecolor='white')
     
-    # Also save as PDF for the journal submission
-    out_pdf = args.out_png.replace('.png', '.pdf')
-    fig.savefig(out_pdf, bbox_inches='tight', bbox_extra_artists=(leg1, leg2, leg3), pad_inches=0.4, facecolor='white')
+    # Also save as SVG for the journal submission
+    out_svg = args.out_png.replace('.png', '.svg')
+    fig.savefig(out_svg, bbox_inches='tight', bbox_extra_artists=(leg1, leg2, leg3), pad_inches=0.4, facecolor='white')
 
     # 6. Escribir la lista de marcadores al archivo de salida
     with open(args.out_list, "w") as f:

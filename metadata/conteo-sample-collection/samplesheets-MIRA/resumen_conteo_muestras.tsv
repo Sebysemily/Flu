@@ -1,0 +1,323 @@
+sample_standardized	status_in_flu_filtrado	num_unique_runs	total_occurrences	runs	raw_sample_names
+Flu-0006	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0006-M
+Flu-0008	PASO	1	3	run1_samplesheet.xlsx	Flu-0008-L; Flu-0008-SIII-2P; Flu-0008-SIII-3P
+Flu-0009	PASO	3	5	run1_samplesheet.xlsx; run2_samplesheet.xlsx; run3_samplesheet.xlsx	Flu-0009; Flu-0009-L; Flu-0009-SIII-2P; Flu-0009-SIII-3P
+Flu-0010	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0010
+Flu-0011	PASO	2	4	run1_samplesheet.xlsx; run2_samplesheet.xlsx	Flu-0011; Flu-0011-L; Flu-0011-SIII-2P; Flu-0011-SIII-3P
+Flu-0012	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0012
+Flu-0013	PASO	3	5	run1_samplesheet.xlsx; run2_samplesheet.xlsx; run3_samplesheet.xlsx	Flu-0013; Flu-0013-L; Flu-0013-SIII-2P; Flu-0013-SIII-3P
+Flu-0014	PASO	2	2	run2_samplesheet.xlsx; run3_samplesheet.xlsx	Flu-0014-M
+Flu-0015	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0015-M
+Flu-0016	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0016-M
+Flu-0017	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0017-M
+Flu-0018	PASO	2	2	run2_samplesheet.xlsx; run3_samplesheet.xlsx	Flu-0018-M
+Flu-0019	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0019-M
+Flu-0020	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0020-M
+Flu-0021	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0021-M
+Flu-0022	NO_PASO	2	2	run2_samplesheet.xlsx; run3_samplesheet.xlsx	Flu-0022-M
+Flu-0023	PASO	2	2	run2_samplesheet.xlsx; run3_samplesheet.xlsx	Flu-0023-M
+Flu-0024	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0024-M
+Flu-0025	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0025-M
+Flu-0026	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0026-M
+Flu-0027	PASO	2	2	run2_samplesheet.xlsx; run3_samplesheet.xlsx	Flu-0027-M
+Flu-0028	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0028-M
+Flu-0029	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0029-M
+Flu-0030	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0030-M
+Flu-0031	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0031-M
+Flu-0032	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0032-M
+Flu-0033	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0033-M
+Flu-0034	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0034-M
+Flu-0035	PASO	2	2	run2_samplesheet.xlsx; run3_samplesheet.xlsx	Flu-0035-M
+Flu-0036	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0036-M
+Flu-0037	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0037-M
+Flu-0038	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0038-M
+Flu-0039	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0039-M
+Flu-0040	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0040-M
+Flu-0041	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0041-M
+Flu-0042	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0042-M
+Flu-0043	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0043-M
+Flu-0044	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0044-M
+Flu-0045	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0045-M
+Flu-0046	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0046-M
+Flu-0047	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0047-M
+Flu-0048	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0048-M
+Flu-0049	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0049-M
+Flu-0050	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0050-M
+Flu-0051	NO_PASO	2	2	run2_samplesheet.xlsx; run3_samplesheet.xlsx	Flu-0051-M
+Flu-0052	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0052-M
+Flu-0053	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0053-M
+Flu-0054	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0054-M
+Flu-0055	PASO	2	2	run2_samplesheet.xlsx; run3_samplesheet.xlsx	Flu-0055-M
+Flu-0056	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0056-M
+Flu-0057	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0057-M
+Flu-0058	NO_PASO	1	1	run2_samplesheet.xlsx	Flu-0058-M
+Flu-0059	NO_PASO	1	2	run4_2-samplesheet.csv	Flu-0059-R01-Santa-Elena; Flu-0059-lavado
+Flu-0060	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0060-T01-Santa-Elena
+Flu-0061	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0061-T01-Santa-Elena
+Flu-0063	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0063-CH03-Santa-Elena
+Flu-0065	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0065-CH10-Santa-Elena
+Flu-0066	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0066-T03A-Santa-Elena
+Flu-0067	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0067-NA-Santa-Elena
+Flu-0068	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0068-NA-Santa-Elena
+Flu-0069	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0069-CH06-Santa-Elena
+Flu-0070	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0070-NA-Santa-Elena
+Flu-0071	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0071-T03B-Santa-Elena
+Flu-0072	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0072-CH07-Santa-Elena
+Flu-0073	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0073-NA-Santa-Elena
+Flu-0074	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0074-CH08-Santa-Elena
+Flu-0076	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0076-NA-Santa-Elena
+Flu-0077	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0077-NA-Santa-Elena
+Flu-0078	NO_PASO	1	2	run4_2-samplesheet.csv	Flu-0078-T03A-Santa-Elena; Flu-0078-lavado
+Flu-0079	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0079-NA-Santa-Elena
+Flu-0080	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0080-CH05-Santa-Elena
+Flu-0081	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0081-NA-Santa-Elena
+Flu-0082	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0082-NA-Santa-Elena
+Flu-0083	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0083-CH01-Santa-Elena
+Flu-0084	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0084-NA-Santa-Elena
+Flu-0085	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0085-CH04-Santa-Elena
+Flu-0087	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0087-CH02-Santa-Elena
+Flu-0088	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0088-NA-Santa-Elena
+Flu-0089	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0089-NA-Santa-Elena
+Flu-0090	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0090-CH09-Santa-Elena
+Flu-0091	NO_PASO	1	2	run4_2-samplesheet.csv	Flu-0091-NA-Santa-Elena; Flu-0091-lavado
+Flu-0092	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0092-001-Esmeraldas
+Flu-0093	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0093-002-Esmeraldas
+Flu-0095	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0095-004-Esmeraldas
+Flu-0101	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0101-C1-Manabi
+Flu-0102	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0102-C2-Manabi
+Flu-0103	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0103-C3-Manabi
+Flu-0104	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0104-C4-Manabi
+Flu-0109	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0109-PG-BO-004-Manabi
+Flu-0110	NO_PASO	1	1	run4_2-samplesheet.csv	Flu-0110-PG-BO-005-Manabi
+Flu-0205	PASO	3	3	run10_samplesheet.xlsx; run14_samplesheet.xlsx; run8_samplesheet.xlsx	Flu-0205; Flu-0205-GU1-005-HF-Guayas
+Flu-0206	PASO	2	2	run10_samplesheet.xlsx; run8_samplesheet.xlsx	Flu-0206; Flu-0206-GU1-005-HF-Guayas
+Flu-0209	NO_PASO	1	1	run11_samplesheet.xlsx	Flu-0209
+Flu-0213	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0213-GU2-003-HF-Guayas
+Flu-0214	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0214-GU2-004-HF-Guayas
+Flu-0215	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0215-GU2-005-HF-Guayas
+Flu-0218	NO_PASO	2	2	run11_samplesheet.xlsx; run8_samplesheet.xlsx	Flu-0218; Flu-0218-GU1-003-HC-Guayas
+Flu-0223	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0223-GU2-004-HC-Guayas
+Flu-0228	NO_PASO	1	1	run11_samplesheet.xlsx	Flu-0228
+Flu-0234	NO_PASO	1	1	run11_samplesheet.xlsx	Flu-0234
+Flu-0237	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0237-MA1-003-HF-Manabi
+Flu-0238	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0238-MA1-004-HF-Manabi
+Flu-0243	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0243-MA3-002-HF-Manabi
+Flu-0255	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0255-SE1-020-Syr-Santa-Elena
+Flu-0256	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0256-SE1-020-Pul-Santa-Elena
+Flu-0257	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0257-SE1-020-Baz-Santa-Elena
+Flu-0258	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0258-SE1-020-Cer-Santa-Elena
+Flu-0259	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0259-SE1-021-Syr-Santa-Elena
+Flu-0260	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0260-SE1-021-Pul-Santa-Elena
+Flu-0262	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0262-SE1-021-HF-Santa-Elena
+Flu-0264	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0264-SE1-021-HC-Santa-Elena
+Flu-0267	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0267-SE1-003-HC-Santa-Elena
+Flu-0268	NO_PASO	1	1	run11_samplesheet.xlsx	Flu-0268
+Flu-0272	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0272-SE1-008-HC-Santa-Elena
+Flu-0274	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0274-SE1-010-HC-Santa-Elena
+Flu-0276	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0276-SE1-012-HC-Santa-Elena
+Flu-0278	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0278-SE1-014-HC-Santa-Elena
+Flu-0288	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0288-SE1-002-HF-Santa-Elena
+Flu-0290	NO_PASO	1	1	run11_samplesheet.xlsx	Flu-0290
+Flu-0298	NO_PASO	1	1	run11_samplesheet.xlsx	Flu-0298
+Flu-0302	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0302-SE1-016-HF-Santa-Elena
+Flu-0303	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0303-SE1-017-HF-Santa-Elena
+Flu-0304	NO_PASO	1	1	run11_samplesheet.xlsx	Flu-0304
+Flu-0305	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0305-SE1-019-HF-Santa-Elena
+Flu-0307	NO_PASO	1	1	run11_samplesheet.xlsx	Flu-0307
+Flu-0308	NO_PASO	1	1	run8_samplesheet.xlsx	Flu-0308-SE1-024-HF-Santa-Elena
+Flu-0309	NO_PASO	1	1	run9_samplesheet.xlsx	Flu-0309-M
+Flu-0310	NO_PASO	1	1	run9_samplesheet.xlsx	Flu-0310-M
+Flu-0311	NO_PASO	3	4	run11_samplesheet.xlsx; run12_samplesheet.xlsx; run9_samplesheet.xlsx	Flu-0311; Flu-0311-M; Flu-0311_pv
+Flu-0312	NO_PASO	1	1	run9_samplesheet.xlsx	Flu-0312-M
+Flu-0313	NO_PASO	1	1	run9_samplesheet.xlsx	Flu-0313-M
+Flu-0314	PASO	1	1	run9_samplesheet.xlsx	Flu-0314-
+Flu-0315	NO_PASO	1	1	run9_samplesheet.xlsx	Flu-0315-
+Flu-0316	PASO	1	1	run9_samplesheet.xlsx	Flu-0316-
+Flu-0317	PASO	1	1	run9_samplesheet.xlsx	Flu-0317-
+Flu-0318	PASO	1	1	run10_samplesheet.xlsx	Flu-0318
+Flu-0319	NO_PASO	1	1	run10_samplesheet.xlsx	Flu-0319
+Flu-0320	NO_PASO	2	2	run10_samplesheet.xlsx; run12_samplesheet.xlsx	Flu-0320
+Flu-0321	PASO	1	1	run10_samplesheet.xlsx	Flu-0321
+Flu-0322	NO_PASO	2	2	run10_samplesheet.xlsx; run12_samplesheet.xlsx	Flu-0322
+Flu-0323	PASO	1	1	run12_samplesheet.xlsx	Flu-0323
+Flu-0324	NO_PASO	1	1	run12_samplesheet.xlsx	Flu-0324
+Flu-0325	PASO	1	1	run12_samplesheet.xlsx	Flu-0325
+Flu-0326	PASO	1	1	run12_samplesheet.xlsx	Flu-0326
+Flu-0327	NO_PASO	1	1	run12_samplesheet.xlsx	Flu-0327
+Flu-0328	NO_PASO	1	1	run12_samplesheet.xlsx	Flu-0328
+Flu-0329	NO_PASO	1	1	run12_samplesheet.xlsx	Flu-0329
+Flu-0330	PASO	1	1	run12_samplesheet.xlsx	Flu-0330
+Flu-0331	NO_PASO	1	1	run13_samplesheet.xlsx	Flu-0331
+Flu-0332	NO_PASO	1	1	run13_samplesheet.xlsx	Flu-0332
+Flu-0333	NO_PASO	1	1	run13_samplesheet.xlsx	Flu-0333
+Flu-0334	NO_PASO	1	1	run13_samplesheet.xlsx	Flu-0334
+Flu-0335	NO_PASO	1	1	run13_samplesheet.xlsx	Flu-0335
+Flu-0336	NO_PASO	1	1	run13_samplesheet.xlsx	Flu-0336
+Flu-0337	NO_PASO	2	2	run13_samplesheet.xlsx; run14_samplesheet.xlsx	Flu-0337
+Flu-0338	NO_PASO	1	1	run13_samplesheet.xlsx	Flu-0338
+Flu-0339	NO_PASO	2	2	run13_samplesheet.xlsx; run14_samplesheet.xlsx	Flu-0339
+Flu-0340	NO_PASO	1	1	run13_samplesheet.xlsx	Flu-0340
+Flu-0341	NO_PASO	1	1	run13_samplesheet.xlsx	Flu-0341
+Flu-0342	NO_PASO	1	1	run13_samplesheet.xlsx	Flu-0342
+Flu-0343	NO_PASO	2	2	run13_samplesheet.xlsx; run14_samplesheet.xlsx	Flu-0343
+Flu-0344	NO_PASO	1	1	run14_samplesheet.xlsx	Flu-0344
+Flu-0345	NO_PASO	1	1	run14_samplesheet.xlsx	Flu-0345
+Flu-0346	NO_PASO	1	1	run14_samplesheet.xlsx	Flu-0346
+Flu-0347	NO_PASO	1	1	run14_samplesheet.xlsx	Flu-0347
+Flu-0353	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0353
+Flu-0357	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0357
+Flu-0358	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0358
+Flu-0361	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0361
+Flu-0362	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0362
+Flu-0376	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0376
+Flu-0377	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0377
+Flu-0378	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0378
+Flu-0380	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0380
+Flu-0382	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0382
+Flu-0383	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0383
+Flu-0385	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0385
+Flu-0386	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0386
+Flu-0390	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0390
+Flu-0392	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0392
+Flu-0393	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0393
+Flu-0396	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0396
+Flu-0397	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0397
+Flu-0398	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0398
+Flu-0399	NO_PASO	1	1	run16_2_samplesheet.xlsx	Flu-0399
+Flu-0402	PASO	1	1	test_fluassembly_maate_agro_samplesheet_2.xlsx	Flu402
+Flu-0403	PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu403
+Flu-0406	PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu406
+Flu-0407	PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu407
+Flu-0408	PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu408
+Flu-0410	PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu410
+Flu-0413	PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu413
+Flu-0418	PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu418
+Flu-0420	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu420
+Flu-0423	PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu423
+Flu-0425	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu425
+Flu-0426	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu426
+Flu-0430	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu430
+Flu-0432	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu432
+Flu-0437	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu437
+Flu-0439	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu439
+Flu-0440	PASO	1	1	test_fluassembly_maate_agro_samplesheet_2.xlsx	Flu440
+Flu-0441	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu441
+Flu-0442	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu442
+Flu-0443	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu443
+Flu-0444	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu444
+Flu-0449	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu449
+Flu-0450	PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu450
+Flu-0451	PASO	2	2	Flu_Run17_samplesheet_2.xlsx; Flu_Run19_samplesheet_2.xlsx	Flu451
+Flu-0452	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu452
+Flu-0453	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu453
+Flu-0456	PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu456
+Flu-0457	PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu457
+Flu-0458	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu458
+Flu-0462	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu462
+Flu-0464	NO_PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu464
+Flu-0465	NO_PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu465
+Flu-0466	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu466
+Flu-0467	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu467
+Flu-0472	PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu472
+Flu-0474	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu474
+Flu-0477	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu477
+Flu-0486	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu486
+Flu-0487	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu487
+Flu-0491	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu491
+Flu-0492	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu492
+Flu-0495	NO_PASO	1	1	Flu_Run19_samplesheet_2.xlsx	Flu495
+Flu-0499	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu499
+Flu-0504	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu504
+Flu-0516	NO_PASO	1	1	Flu_Run17_samplesheet_2.xlsx	Flu516
+Flu-0521	NO_PASO	2	2	Flu_Run17_samplesheet_2.xlsx; Flu_Run20_samplesheet_2.xlsx	Flu521
+Flu-0525	NO_PASO	2	2	Flu_Run18_samplesheet_2.xlsx; Flu_Run20_samplesheet_2.xlsx	Flu525
+Flu-0526	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu526
+Flu-0528	PASO	2	2	Flu_Run18_samplesheet_2.xlsx; Flu_Run20_samplesheet_2.xlsx	Flu528
+Flu-0532	NO_PASO	2	2	Flu_Run18_samplesheet_2.xlsx; Flu_Run20_samplesheet_2.xlsx	Flu532
+Flu-0533	NO_PASO	2	2	Flu_Run18_samplesheet_2.xlsx; Flu_Run20_samplesheet_2.xlsx	Flu533
+Flu-0539	NO_PASO	2	2	Flu_Run18_samplesheet_2.xlsx; Flu_Run20_samplesheet_2.xlsx	Flu539
+Flu-0541	NO_PASO	2	2	Flu_Run18_samplesheet_2.xlsx; Flu_Run20_samplesheet_2.xlsx	Flu541
+Flu-0546	NO_PASO	2	2	Flu_Run18_samplesheet_2.xlsx; Flu_Run20_samplesheet_2.xlsx	Flu546
+Flu-0547	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu547
+Flu-0549	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu549
+Flu-0551	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu551
+Flu-0552	NO_PASO	2	2	Flu_Run18_samplesheet_2.xlsx; Flu_Run20_samplesheet_2.xlsx	Flu552
+Flu-0562	NO_PASO	1	1	Flu_Run18_samplesheet_2.xlsx	Flu562
+Flu-0563	NO_PASO	2	2	Flu_Run18_samplesheet_2.xlsx; Flu_Run20_samplesheet_2.xlsx	Flu563
+Flu-0568	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu568
+Flu-0578	PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu578
+Flu-0579	NO_PASO	1	1	Flu_Run20_samplesheet_2.xlsx	Flu579
+Flu-0580	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-580-R1
+Flu-0582	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-582
+Flu-0583	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-583
+Flu-0584	PASO	2	2	Flu_Run21_22022024_samplesheet-2.xlsx; Flu_Run23_06032024_samplesheet-2.xlsx	Flu-584; Flu-584-R5
+Flu-0585	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-585
+Flu-0586	PASO	1	1	run22_samplesheet.csv	Flu-586
+Flu-0587	PASO	1	1	Flu_Run21_22022024_samplesheet-2.xlsx	Flu-587
+Flu-0589	PASO	1	1	run22_samplesheet.csv	Flu-589
+Flu-0590	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-590
+Flu-0592	PASO	1	1	Flu_Run21_22022024_samplesheet-2.xlsx	Flu-592
+Flu-0593	PASO	1	1	Flu_Run21_22022024_samplesheet-2.xlsx	Flu-593
+Flu-0594	PASO	1	1	run22_samplesheet.csv	Flu-594
+Flu-0595	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-595
+Flu-0596	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-596
+Flu-0597	PASO	1	1	run22_samplesheet.csv	Flu-597
+Flu-0598	PASO	1	1	Flu_Run21_22022024_samplesheet-2.xlsx	Flu-598
+Flu-0599	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-599
+Flu-0600	PASO	1	1	run22_samplesheet.csv	Flu-600
+Flu-0603	PASO	1	1	Flu_Run21_22022024_samplesheet-2.xlsx	Flu-603
+Flu-0604	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-604
+Flu-0605	PASO	1	1	run22_samplesheet.csv	Flu-605
+Flu-0608	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-608
+Flu-0609	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-609
+Flu-0610	PASO	1	1	run22_samplesheet.csv	Flu-610
+Flu-0611	PASO	1	1	run22_samplesheet.csv	Flu-611
+Flu-0613	PASO	1	1	run22_samplesheet.csv	Flu-613
+Flu-0614	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-614
+Flu-0615	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-615
+Flu-0619	PASO	1	1	Flu_Run21_22022024_samplesheet-2.xlsx	Flu-619
+Flu-0621	PASO	1	1	run22_samplesheet.csv	Flu-621
+Flu-0622	PASO	1	1	Flu_Run21_22022024_samplesheet-2.xlsx	Flu-622
+Flu-0623	PASO	1	1	run22_samplesheet.csv	Flu-623
+Flu-0629	PASO	1	1	Flu_Run23_06032024_samplesheet-2.xlsx	Flu-629
+Flu-0630	PASO	2	2	Flu_Run24_08052024_samplesheet_2.xlsx; Flu_Run25_21052024_samplesheet.xlsx	Flu-630
+Flu-0631	PASO	1	1	Flu_Run25_21052024_samplesheet.xlsx	Flu-631
+Flu-0632	PASO	2	2	Flu_Run24_08052024_samplesheet_2.xlsx; Flu_Run25_21052024_samplesheet.xlsx	Flu-632
+Flu-0633	PASO	1	1	Flu_Run24_08052024_samplesheet_2.xlsx	Flu-633
+Flu-0635	PASO	1	1	Flu_Run25_21052024_samplesheet.xlsx	Flu-635
+Flu-0636	PASO	1	1	Flu_Run25_21052024_samplesheet.xlsx	Flu-636
+Flu-0638	PASO	1	1	Flu_Run24_08052024_samplesheet_2.xlsx	Flu-638
+Flu-0639	PASO	1	1	Flu_Run24_08052024_samplesheet_2.xlsx	Flu-639
+Flu-0640	PASO	1	1	Flu_Run24_08052024_samplesheet_2.xlsx	Flu-640
+Flu-0641	PASO	1	1	Flu_Run24_08052024_samplesheet_2.xlsx	Flu-641
+Flu-0642	PASO	1	1	Flu_Run25_21052024_samplesheet.xlsx	Flu-642
+Flu-0643	PASO	1	1	Flu_Run25_21052024_samplesheet.xlsx	Flu-643
+Flu-0652	PASO	1	1	Flu_Run24_08052024_samplesheet_2.xlsx	Flu-652
+Flu-0653	PASO	2	2	Flu_Run24_08052024_samplesheet_2.xlsx; Flu_Run25_21052024_samplesheet.xlsx	Flu-653
+Flu-0654	PASO	1	1	Flu_Run24_08052024_samplesheet_2.xlsx	Flu-654
+Flu-0655	PASO	1	1	Flu_Run25_21052024_samplesheet.xlsx	Flu-655
+Flu-0656	PASO	1	1	Flu_Run25_21052024_samplesheet.xlsx	Flu-656
+Flu-0658	PASO	1	1	Flu_Run24_08052024_samplesheet_2.xlsx	Flu-658
+Flu-0663	PASO	1	1	Flu_Run25_21052024_samplesheet.xlsx	Flu-663
+Flu-0679	NO_PASO	2	2	run-agro_samplesheet.csv; run26_samplesheet.csv	Flu679
+Flu-0680	NO_PASO	2	2	run-agro_samplesheet.csv; run26_samplesheet.csv	Flu680
+Flu-0688	NO_PASO	2	2	run-agro_samplesheet.csv; run26_samplesheet.csv	Flu688
+Flu-0692	NO_PASO	1	1	run26_samplesheet.csv	Flu692
+Flu-0693	NO_PASO	1	1	run26_samplesheet.csv	Flu693
+Flu-0694	NO_PASO	1	1	run26_samplesheet.csv	Flu694
+Flu-0711	NO_PASO	1	1	run26_samplesheet.csv	Flu711
+Flu-0712	NO_PASO	1	1	run26_samplesheet.csv	Flu712
+Flu-0713	NO_PASO	1	1	run26_samplesheet.csv	Flu713
+Flu-0714	NO_PASO	1	1	run26_samplesheet.csv	Flu714
+Flu-0715	NO_PASO	1	1	run26_samplesheet.csv	Flu715
+Flu-0716	NO_PASO	1	1	run26_samplesheet.csv	Flu716
+Flu-0717	NO_PASO	1	1	run26_samplesheet.csv	Flu717
+Flu-0718	NO_PASO	1	1	run26_samplesheet.csv	Flu718
+Flu-0735	PASO	1	1	run-agro_samplesheet.csv	Flu735
+Flu-0736	PASO	1	1	run-agro_samplesheet.csv	Flu736
+Flu-0737	PASO	1	1	run-agro_samplesheet.csv	Flu737
+Flu-0738	PASO	1	1	run-agro_samplesheet.csv	Flu738
+Flu-0739	PASO	1	1	run-agro_samplesheet.csv	Flu739
+Flu-0740	PASO	1	1	run-agro_samplesheet.csv	Flu740
+Flu-0741	PASO	1	1	run-agro_samplesheet.csv	Flu741
+Flu-0742	PASO	1	1	run-agro_samplesheet.csv	Flu742
