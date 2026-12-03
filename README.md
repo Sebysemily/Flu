@@ -96,7 +96,7 @@ The pipeline relies on several standard bioinformatics tools for evolutionary an
   nextclade run -D <dataset_dir> -j 16 --output-tsv <output_report.tsv> <input.fasta>
   ```
 
-- **Mutational Risk Profiling (FluMut):** Screens complete and partial genomes for curated adaptive markers of public health concern (mammalian adaptation, altered virulence, antiviral resistance). We explicitly queried a predefined panel of 10 critical molecular signatures (e.g., PB2 E627K, PB2 D701N, NA H275Y, etc.) to evaluate the pandemic potential of the Ecuadorian outbreak. The full list of evaluated markers is exported to `results/phylogeny/flu_mut/critical_markers.txt`.
+- **Mutational Risk Profiling (FluMut):** Screens complete and partial genomes for curated adaptive markers of public health concern (mammalian adaptation, altered virulence, antiviral resistance). We explicitly queried a predefined panel of 15 critical molecular signatures (e.g., PB2 E627K, PB2 D701N, NA H275Y, etc.) to evaluate the pandemic potential of the Ecuadorian outbreak. The full list of evaluated markers is exported to `results/phylogeny/flu_mut/critical_markers.txt`.
 
   ```bash
   flumut -m <output_markers.tsv> -M <output_mutations.tsv> --relaxed <input.fasta>

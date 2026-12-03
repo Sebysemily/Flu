@@ -136,7 +136,7 @@ build_segment_panels <- function(tree_path, segment_name, flu_tips_all, outliers
                            size = pt_size, alpha = pt_alpha),
       stroke = 0.2
     ) + scale_color_manual(values = panel_type_colors, na.value = "grey70") +
-      scale_shape_manual(values = c("domesticated bird"=15, "wild bird"=16, "domesticated mammal"=17, "wild mammal"=18, "?"=3)) +
+      scale_shape_manual(values = c("domesticated bird"=15, "wild bird"=16, "mammal"=18, "?"=3)) +
       scale_size_identity() + scale_alpha_identity()
       
     booby_data_top <- tip_data[tip_data$label == "EPI_ISL_18137671", ]
@@ -227,7 +227,7 @@ build_segment_panels <- function(tree_path, segment_name, flu_tips_all, outliers
             size = pt_size, alpha = pt_alpha),
         stroke = 0.2
       ) + scale_color_manual(values = panel_type_colors, na.value = "grey70") +
-        scale_shape_manual(values = c("domesticated bird"=15, "wild bird"=16, "domesticated mammal"=17, "wild mammal"=18, "?"=3)) +
+        scale_shape_manual(values = c("domesticated bird"=15, "wild bird"=16, "mammal"=18, "?"=3)) +
         scale_size_identity() + scale_alpha_identity()
         
       booby_data_bot <- tip_data_sub[tip_data_sub$label == "EPI_ISL_18137671", ]
@@ -275,8 +275,7 @@ leg_role <- cowplot::get_legend(p_leg_role)
 host_shape_mapping <- c(
   "domesticated bird" = 15,
   "wild bird" = 16,
-  "domesticated mammal" = 17,
-  "wild mammal" = 18,
+  "mammal" = 18,
   "Unknown" = 3
 )
 

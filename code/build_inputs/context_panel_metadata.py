@@ -136,7 +136,23 @@ def build_gisaid_context_rows(
         date_value = context_dates[isolate]
         role = context_expected_role(country, context_types[isolate])
         parts = isolate.split("/")
-        host = parts[1] if (len(parts) > 1 and parts[0] == "A") else "unknown"
+        last_part = parts[-1].strip() if parts else ""
+        has_year_at_end = bool(re.match(r"^\d{4}$", last_part) or re.match(r"^\d{2}$", last_part))
+        lookup_map = eco_map if eco_map is not None else load_ecological_groups_map()
+        if (
+            len(parts) == 4
+            and parts[0] == "A"
+            and has_year_at_end
+            and parts[1].strip().lower() not in lookup_map
+        ):
+            # Standard WHO/GISAID nomenclature omits the host field for human isolates:
+            # A/Location/Strain/Year (4 fields), whereas non-human isolates have 5 fields
+            # (A/Host/Location/Strain/Year).
+            host = "human"
+        elif len(parts) > 1 and parts[0] == "A":
+            host = parts[1]
+        else:
+            host = "unknown"
 
         for _seg, (epi_isl, _seq, _hdr) in segs.items():
             if epi_isl in human_epi_isls:

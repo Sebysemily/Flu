@@ -50,8 +50,9 @@ tip_data$role <- ifelse(tip_data$role == "ecuador_coastal", "flu_costa", tip_dat
 tip_data$role <- ifelse(tip_data$role == "ecuador_andine", "flu_andine", tip_data$role)
 tip_data$role <- ifelse(tip_data$role == "ecuador_amazonia", "flu_amazonia", tip_data$role)
 
-# Rename '?' to 'Unknown' for host type
+# Normalize host categories (collapse any legacy wild/domesticated mammal labels to mammal)
 tip_data$host_type <- ifelse(tip_data$host_type == "?", "Unknown", tip_data$host_type)
+tip_data$host_type <- ifelse(tip_data$host_type %in% c("wild mammal", "domesticated mammal"), "mammal", tip_data$host_type)
 
 tip_data$is_flu <- grepl("^flu_", tip_data$role)
 tip_data$pt_size <- 8.0
@@ -93,7 +94,7 @@ if (nrow(tip_data) > 0) {
     stroke = 1.0
   ) +
     scale_color_manual(values = panel_type_colors, guide = "none", na.value = "grey70", na.translate = FALSE) +
-    scale_shape_manual(values = c("domesticated bird"=15, "wild bird"=16, "domesticated mammal"=17, "wild mammal"=18, "Unknown"=3), name = "Host Type", na.value=16, na.translate = FALSE, drop = FALSE) +
+    scale_shape_manual(values = c("domesticated bird"=15, "wild bird"=16, "mammal"=18, "Unknown"=3), name = "Host Type", na.value=16, na.translate = FALSE, drop = FALSE) +
     scale_size_identity() + scale_alpha_identity() + scale_linewidth_identity()
 }
 

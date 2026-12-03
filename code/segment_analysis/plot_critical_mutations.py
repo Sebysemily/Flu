@@ -23,7 +23,7 @@ GEO_COLOR_MAP = {
     "Chile": "#1E88E5",
     "Argentina": "#29B6F6",
     "Uruguay": "#00897B",
-    "Brazil": "#FDD835",
+    "Brazil": "#B58900",
     "Colombia": "#E91E63",
     "Venezuela": "#8D6E63",
     "Bolivia": "#5E35B1",
@@ -124,8 +124,8 @@ def main():
         
     available_markers = [m for m in CRITICAL_MARKERS if m in df_muts.columns]
 
-    missing_alpha = 0.16
-    cmap_colors = ['#FFFFFF', to_rgba('#CBD5E1', alpha=missing_alpha), '#1D4ED8'] 
+    missing_alpha = 0.55
+    cmap_colors = ['#FFFFFF', to_rgba('#CBD5E1', alpha=missing_alpha), '#1D4ED8', '#FEF3C7'] 
     
     state_matrix = pd.DataFrame(0, index=all_ids, columns=available_markers)
     val_matrix = df_muts.loc[all_ids, available_markers].copy()
@@ -147,8 +147,10 @@ def main():
             elif aa in ['?', '-', 'X', 'NAN', '']:
                 state_matrix.loc[sample, col] = 1 
                 val_matrix.loc[sample, col] = ''
+            elif aa == ref_aa:
+                state_matrix.loc[sample, col] = 0
             else:
-                state_matrix.loc[sample, col] = 0 
+                state_matrix.loc[sample, col] = 3
 
     n_rows, n_cols = state_matrix.shape
     
@@ -157,7 +159,7 @@ def main():
     fig, ax = plt.subplots(figsize=(fig_w, fig_h), dpi=100)
 
     cmap = ListedColormap(cmap_colors)
-    norm = BoundaryNorm([-0.5, 0.5, 1.5, 2.5], cmap.N)
+    norm = BoundaryNorm([-0.5, 0.5, 1.5, 2.5, 3.5], cmap.N)
     
     # Razor thin left margin!
     LEFT_B = -1.8 
@@ -212,13 +214,16 @@ def main():
         
         txt = ax.text(-0.7, i + 0.05, sample, ha='right', va='center', fontsize=40, color=g_color, fontweight='bold', clip_on=False, zorder=3)
         if g_color == GEO_COLOR_MAP['Brazil']:
-            txt.set_path_effects([pe.withStroke(linewidth=3.0, foreground='#333333'), pe.Normal()])
+            txt.set_path_effects([pe.withStroke(linewidth=1.5, foreground='#333333'), pe.Normal()])
         
         if sample in avian_ancestors:
             ax.text(-0.4, i + 0.28, "*", ha='center', va='center', fontsize=85, color='red', fontweight='bold', clip_on=False, zorder=6)
         else:
             host_str = str(meta.loc[sample, 'host']).lower()
-            if 'sea_lion' in host_str or 'sea lion' in host_str or 'otaria' in host_str:
+            htype_str = str(meta.loc[sample, 'host_type']).lower()
+            if 'human' in host_str or 'human' in htype_str:
+                ax.text(-0.4, i + 0.28, "*", ha='center', va='center', fontsize=85, color='black', fontweight='bold', clip_on=False, zorder=6)
+            elif any(tok in host_str for tok in ('sea_lion', 'sea lion', 'otaria', 'fur_seal', 'fur seal', 'arctocephalus', 'pinniped')):
                 ax.text(-0.4, i + 0.28, "*", ha='center', va='center', fontsize=85, color='#F59E0B', fontweight='bold', clip_on=False, zorder=6)
 
     ax.set_xticks([])
@@ -239,14 +244,17 @@ def main():
     host_handles = [
         mpatches.Patch(color=HOST_COLOR_MAP['domesticated bird'], label='Domesticated Bird'),
         mpatches.Patch(color=HOST_COLOR_MAP['wild bird'], label='Wild Bird'),
-        mpatches.Patch(color=HOST_COLOR_MAP['mammal'], label='Mammal')
+        mpatches.Patch(color=HOST_COLOR_MAP['mammal'], label='Mammal'),
+        mpatches.Patch(color=HOST_COLOR_MAP['unknown'], label='Unknown')
     ]
     ast_handles = [
         mlines.Line2D([], [], color='none', marker='*', markerfacecolor='red', markeredgecolor='none', markersize=80, label='Avian Intro. Ancestor'),
-        mlines.Line2D([], [], color='none', marker='*', markerfacecolor='#F59E0B', markeredgecolor='none', markersize=80, label='Sea Lion'),
+        mlines.Line2D([], [], color='none', marker='*', markerfacecolor='#F59E0B', markeredgecolor='none', markersize=80, label='Sea Lion / Otariid'),
+        mlines.Line2D([], [], color='none', marker='*', markerfacecolor='black', markeredgecolor='none', markersize=80, label='Human Host'),
         mpatches.Patch(color='#1D4ED8', label='Target Mutation'),
-        mpatches.Patch(facecolor='#FFFFFF', edgecolor='#CBD5E1', linewidth=1.5, label='Baseline / WT'),
-        mpatches.Patch(color='#CBD5E1', alpha=missing_alpha, label='Missing Data')
+        mpatches.Patch(facecolor='#FEF3C7', edgecolor='#D97706', linewidth=1.5, label='Other Substitution'),
+        mpatches.Patch(facecolor='#FFFFFF', edgecolor='#94A3B8', linewidth=1.5, label='Baseline / WT'),
+        mpatches.Patch(facecolor=to_rgba('#CBD5E1', alpha=missing_alpha), edgecolor='#94A3B8', linewidth=1.5, label='Missing Data')
     ]
 
     leg1 = ax.legend(handles=geo_handles, loc='upper center', bbox_to_anchor=(0.17, -0.01), ncol=3, frameon=False, fontsize=85, title="Location", title_fontproperties={'weight':'bold', 'size':80}, alignment='left', handlelength=0, handletextpad=0.1, columnspacing=0.6, labelspacing=0.05, borderpad=0.0)
@@ -254,7 +262,7 @@ def main():
         text.set_color(color)
         text.set_fontweight('bold')
         if color == GEO_COLOR_MAP['Brazil']:
-            text.set_path_effects([pe.withStroke(linewidth=4.0, foreground='#333333'), pe.Normal()])
+            text.set_path_effects([pe.withStroke(linewidth=2.0, foreground='#333333'), pe.Normal()])
     
     leg2 = ax.legend(handles=host_handles, loc='upper center', bbox_to_anchor=(0.49, -0.01), ncol=1, frameon=False, fontsize=85, title="Host Type", title_fontproperties={'weight':'bold', 'size':80}, alignment='left', handletextpad=0.2, labelspacing=0.05, borderpad=0.0)
     leg3 = ax.legend(handles=ast_handles, loc='upper center', bbox_to_anchor=(0.82, -0.01), ncol=2, frameon=False, fontsize=85, title="Markers", title_fontproperties={'weight':'bold', 'size':80}, alignment='left', handletextpad=0.2, columnspacing=0.6, labelspacing=0.05, borderpad=0.0)
