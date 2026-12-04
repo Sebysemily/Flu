@@ -9,10 +9,10 @@ from matplotlib.colors import ListedColormap, BoundaryNorm, to_rgba
 import matplotlib.lines as mlines
 
 CRITICAL_MARKERS = [
-    "PB2:E627K", "PB2:D701N", "PB2:Q591K", "PB2:Q591R",
+    "PB2:E627K", "PB2:D701N", "PB2:Q591K",
     "PB2:T271A", "PB2:K702R",
     "PA:N383D", "PB1-F2:N66S", "HA1-5:S223R", "HA1-5:T156A",
-    "NP:A184K", "NS-1:P42S", "M1:N30D", "NA-1:H275Y", "M2:S31N"
+    "NP:A184K", "NS-1:P42S", "M1:N30D", "NA-1:H275Y", "M2:S31N", "PA:I38T"
 ]
 
 GEO_COLOR_MAP = {
