@@ -8,12 +8,44 @@ import matplotlib.patheffects as pe
 from matplotlib.colors import ListedColormap, BoundaryNorm, to_rgba
 import matplotlib.lines as mlines
 
-CRITICAL_MARKERS = [
-    "PB2:E627K", "PB2:D701N", "PB2:Q591K",
-    "PB2:T271A", "PB2:K702R",
-    "PA:N383D", "PB1-F2:N66S", "HA1-5:S223R", "HA1-5:T156A",
-    "NP:A184K", "NS-1:P42S", "M1:N30D", "NA-1:H275Y", "M2:S31N", "PA:I38T"
+MARKER_GROUPS = [
+    (
+        "Polymerase & Mammalian Adaptation",
+        "#EFF6FF",
+        "#1D4ED8",
+        [
+            "PB2:E627K", "PB2:D701N", "PB2:Q591K", "PB2:G590S",
+            "PB2:T271A", "PB2:K702R", "PA:T97I", "PA:N383D", "PA:S421I",
+        ],
+    ),
+    (
+        "Receptor\nBinding",
+        "#ECFDF5",
+        "#047857",
+        [
+            "HA1-5:S223R", "HA1-5:T156A",
+        ],
+    ),
+    (
+        "Virulence & Host Response",
+        "#FFF7ED",
+        "#C2410C",
+        [
+            "PB1-F2:N66S", "NP:A184K", "M1:N30D",
+            "NS-1:P42S", "NS-1:A53D", "NS-1:D74N", "NS-1:D171Y",
+        ],
+    ),
+    (
+        "Antiviral\nResistance",
+        "#FAF5FF",
+        "#7E22CE",
+        [
+            "NA-1:H275Y", "M2:S31N", "PA:I38T",
+        ],
+    ),
 ]
+
+CRITICAL_MARKERS = [m for _, _, _, grp in MARKER_GROUPS for m in grp]
 
 GEO_COLOR_MAP = {
     "flu_costa": "#8B0000",   # Dark Red (matches panel_type_colors in tree_aesthetics.R)
@@ -102,6 +134,14 @@ def main():
         "EPI_ISL_17777529",
         "EPI_ISL_17805992"
     ]
+    # South American avian clade 2.3.4.4b contextual sequences carrying the PA:I38T baloxavir-resistance marker:
+    # - EPI_ISL_19131167: band-tailed gull, Antofagasta, Chile (2022-12-19)
+    # - EPI_ISL_20386309 & EPI_ISL_20386310: chickens, Argentina (2025-08-30)
+    pa_i38t_avian_context = [
+        "EPI_ISL_19131167",
+        "EPI_ISL_20386309",
+        "EPI_ISL_20386310"
+    ]
     country_order = ["Peru", "Chile", "Argentina", "Uruguay", "Brazil"]
     sa_mammals_df = meta_valid[
         (meta_valid['host_type'].str.contains('mammal', case=False, na=False)) &
@@ -112,7 +152,7 @@ def main():
         lambda c: (country_order.index(c), c) if c in country_order else (len(country_order), str(c))
     )
     sa_mammals = sa_mammals_df.sort_values('_country_rank', kind='stable').index.tolist()
-    jump_ids = avian_ancestors + sa_mammals
+    jump_ids = avian_ancestors + pa_i38t_avian_context + sa_mammals
     
     seen = set()
     jump_ids_uniq = [x for x in jump_ids if not (x in seen or seen.add(x))]
@@ -162,13 +202,13 @@ def main():
     norm = BoundaryNorm([-0.5, 0.5, 1.5, 2.5, 3.5], cmap.N)
     
     # Razor thin left margin!
-    LEFT_B = -1.8 
+    LEFT_B = -2.0 
     
     ax.imshow(state_matrix.values, aspect='auto', cmap=cmap, norm=norm, extent=[-0.5, n_cols - 0.5, n_rows - 0.5, -0.5])
     ax.set_xlim(LEFT_B, n_cols - 0.5)
     
-    # MASSIVELY INCREASED BOTTOM ROW HEIGHT to accommodate fontsize 55 (3 data units tall now!)
-    ax.set_ylim(n_rows + 2.5, -2.5)
+    # Header room for functional group banners + main title; bottom room for 2-line marker names
+    ax.set_ylim(n_rows + 2.5, -6.2)
 
     for i in range(n_rows):
         for j in range(n_cols):
@@ -177,18 +217,29 @@ def main():
             color = 'white' if state == 2 else '#1F2933'
             ax.text(j, i + 0.05, aa, ha='center', va='center', fontsize=45, color=color, fontweight='bold')
 
-    # Mutation Names centered perfectly in their new 3-unit tall box! (y = n_rows + 1.0)
+    # Mutation Names centered perfectly in their 3-unit tall box (y = n_rows + 1.0)
     for j, col in enumerate(state_matrix.columns):
         label = col.replace(":", "\n")
-        ax.text(j, n_rows + 1.0, label, ha='center', va='center', fontsize=55, color='#1F2933', fontweight='bold')
+        ax.text(j, n_rows + 1.0, label, ha='center', va='center', fontsize=52, color='#1F2933', fontweight='bold')
+
+    # Compute active functional group spans over available_markers
+    group_spans = []
+    col_cursor = 0
+    for grp_title, grp_fill, grp_accent, grp_markers in MARKER_GROUPS:
+        present = [m for m in grp_markers if m in available_markers]
+        if present:
+            start_idx = col_cursor
+            end_idx = col_cursor + len(present) - 1
+            group_spans.append((grp_title, grp_fill, grp_accent, start_idx, end_idx))
+            col_cursor += len(present)
 
     grid_lw = 1.5
-    ax.plot([LEFT_B, LEFT_B], [-0.5, n_rows - 0.5], color='black', linewidth=grid_lw, clip_on=False, zorder=5) 
-    # Extended right wall down to +2.5
-    ax.plot([n_cols - 0.5, n_cols - 0.5], [-0.5, n_rows + 2.5], color='black', linewidth=grid_lw, clip_on=False, zorder=5) 
+    ax.plot([LEFT_B, LEFT_B], [-4.2, n_rows - 0.5], color='black', linewidth=grid_lw, clip_on=False, zorder=5) 
+    # Extended right wall from group header down to +2.5
+    ax.plot([n_cols - 0.5, n_cols - 0.5], [-4.2, n_rows + 2.5], color='black', linewidth=grid_lw, clip_on=False, zorder=5) 
 
-    ax.plot([LEFT_B, n_cols - 0.5], [-0.65, -0.65], color='black', linewidth=8, clip_on=False, zorder=7)
-    ax.plot([LEFT_B, n_cols - 0.5], [-2.5, -2.5], color='black', linewidth=8, clip_on=False, zorder=7)
+    ax.plot([LEFT_B, n_cols - 0.5], [-0.55, -0.55], color='black', linewidth=7, clip_on=False, zorder=9)
+    ax.plot([LEFT_B, n_cols - 0.5], [-4.2, -4.2], color='black', linewidth=5, clip_on=False, zorder=9)
 
     for r in range(n_rows + 1):
         ax.plot([LEFT_B, n_cols - 0.5], [r - 0.5, r - 0.5], color='black', linewidth=grid_lw, clip_on=False, zorder=4)
@@ -200,12 +251,29 @@ def main():
     for c in range(n_cols):
         ax.plot([c - 0.5, c - 0.5], [-0.5, n_rows + 2.5], color='black', linewidth=grid_lw, clip_on=False, zorder=4)
 
-    ax.text((LEFT_B - 0.5) / 2.0, -1.4, "Sample", ha='center', va='center', fontsize=70, fontweight='bold', color='#1F2933')
-    ax.text((n_cols - 1) / 2.0, -1.4, "Mutation Panel", ha='center', va='center', fontsize=80, fontweight='bold', color='#1F2933')
+    # Functional category header banners and bold inter-group vertical dividers
+    sample_hdr = mpatches.Rectangle((LEFT_B, -4.2), abs(LEFT_B) - 0.5, 3.65, facecolor='#F8FAFC', edgecolor='none', clip_on=False, zorder=2)
+    ax.add_patch(sample_hdr)
+    ax.text((LEFT_B - 0.5) / 2.0, -2.35, "Sample", ha='center', va='center', fontsize=66, fontweight='bold', color='#1F2933', zorder=10)
+    ax.plot([-0.5, -0.5], [-4.2, n_rows + 2.5], color='black', linewidth=5, clip_on=False, zorder=9)
+
+    for k, (grp_title, grp_fill, grp_accent, start_idx, end_idx) in enumerate(group_spans):
+        x0 = start_idx - 0.5
+        x1 = end_idx + 0.5
+        rect_hdr = mpatches.Rectangle((x0, -4.2), x1 - x0, 3.65, facecolor=grp_fill, edgecolor='none', clip_on=False, zorder=2)
+        ax.add_patch(rect_hdr)
+        # Colored top accent strip for each functional category
+        ax.plot([x0, x1], [-4.2, -4.2], color=grp_accent, linewidth=12, solid_capstyle='butt', clip_on=False, zorder=10)
+        # Category title centered inside banner
+        ax.text((x0 + x1) / 2.0, -2.35, grp_title, ha='center', va='center', fontsize=52, fontweight='bold', color='#0F172A', linespacing=1.1, zorder=10)
+        if k > 0:
+            ax.plot([x0, x0], [-4.2, n_rows + 2.5], color='#0F172A', linewidth=6.0, clip_on=False, zorder=9)
+
+    ax.text((n_cols - 1) / 2.0, -5.25, "Critical Molecular Signatures by Functional Category", ha='center', va='center', fontsize=76, fontweight='bold', color='#1F2933', clip_on=False)
 
     idx_split = len(ecuador_ids)
     if idx_split > 0 and idx_split < n_rows:
-        ax.plot([LEFT_B, n_cols - 0.5], [idx_split - 0.5, idx_split - 0.5], color='black', linewidth=5, clip_on=False, zorder=6)
+        ax.plot([LEFT_B, n_cols - 0.5], [idx_split - 0.5, idx_split - 0.5], color='black', linewidth=6, clip_on=False, zorder=10)
 
     for i, (sample, g_color, h_color) in enumerate(zip(all_ids, geo_colors, host_colors)):
         width = abs(LEFT_B) - 0.5
@@ -251,6 +319,7 @@ def main():
         mlines.Line2D([], [], color='none', marker='*', markerfacecolor='red', markeredgecolor='none', markersize=80, label='Avian Intro. Ancestor'),
         mlines.Line2D([], [], color='none', marker='*', markerfacecolor='#F59E0B', markeredgecolor='none', markersize=80, label='Sea Lion / Otariid'),
         mlines.Line2D([], [], color='none', marker='*', markerfacecolor='black', markeredgecolor='none', markersize=80, label='Human Host'),
+        mpatches.Patch(color='none', label=''),
         mpatches.Patch(color='#1D4ED8', label='Target Mutation'),
         mpatches.Patch(facecolor='#FEF3C7', edgecolor='#D97706', linewidth=1.5, label='Other Substitution'),
         mpatches.Patch(facecolor='#FFFFFF', edgecolor='#94A3B8', linewidth=1.5, label='Baseline / WT'),
@@ -278,12 +347,15 @@ def main():
     out_svg = args.out_png.replace('.png', '.svg')
     fig.savefig(out_svg, bbox_inches='tight', bbox_extra_artists=(leg1, leg2, leg3), pad_inches=0.4, facecolor='white')
 
-    # 6. Escribir la lista de marcadores al archivo de salida
+    # 6. Escribir la lista de marcadores al archivo de salida agrupada por categoría funcional
     with open(args.out_list, "w") as f:
-        f.write("Critical Molecular Signatures Assessed:\n")
-        f.write("=======================================\n")
-        for marker in CRITICAL_MARKERS:
-            f.write(f"- {marker}\n")
+        f.write(f"Critical Molecular Signatures Assessed ({len(CRITICAL_MARKERS)} markers):\n")
+        f.write("====================================================\n")
+        for grp_title, _, _, grp_markers in MARKER_GROUPS:
+            clean_title = grp_title.replace("\n", " ")
+            f.write(f"\n[{clean_title}]\n")
+            for marker in grp_markers:
+                f.write(f"- {marker}\n")
 
 if __name__ == '__main__':
     main()

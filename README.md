@@ -65,7 +65,8 @@ Main Outputs
 - QC (Nextclade Discarded Sequences): `results/qc_metrics/nextclade/HA_eliminated.csv`
 - QC (MAFFT Trim/Gap Discarded): `results/qc_metrics/trim_gap_n/{segment}_eliminated.csv`
 - RTT Panel: `data/phylogeny/rtt/panel_main_concat.filtered.nwk` (tip list = pruned panel)
-- Ecological Groups and Reassortments: Curated literal host-to-ecological-group table in `config/host_ecological_groups.csv` (consumed directly by `build_h5n1_context_metadata`), and per-segment ignored/outlier details in `results/ignored_in_per_segment.csv`.
+- Ecological Groups and Reassortments: Curated literal host-to-ecological-group table in `config/host_ecological_groups.csv` (consumed directly by `build_h5n1_context_metadata`, Supplementary Table S2), and per-segment ignored/outlier details in `results/ignored_in_per_segment.csv`.
+- Curated Molecular Signatures (Supplementary Table S5): Functional annotations, phenotypic effects, and references for the 21 queried FluMut markers in `config/critical_mutations_table_s5.csv` (visualized in `figures/main_panel_critical_mutations.png` and exported to `results/phylogeny/flu_mut/critical_markers.txt`).
 
 Global Parameters
 -----------------
@@ -96,7 +97,7 @@ The pipeline relies on several standard bioinformatics tools for evolutionary an
   nextclade run -D <dataset_dir> -j 16 --output-tsv <output_report.tsv> <input.fasta>
   ```
 
-- **Mutational Risk Profiling (FluMut):** Screens complete and partial genomes for curated adaptive markers of public health concern (mammalian adaptation, altered virulence, antiviral resistance). We explicitly queried a predefined panel of 15 critical molecular signatures (e.g., PB2 E627K, PB2 D701N, NA H275Y, etc.) to evaluate the pandemic potential of the Ecuadorian outbreak. The full list of evaluated markers is exported to `results/phylogeny/flu_mut/critical_markers.txt`.
+- **Mutational Risk Profiling (FluMut):** Screens complete and partial genomes for curated adaptive markers of public health concern (polymerase/mammalian adaptation, receptor binding, virulence/host-response modulation, and antiviral resistance). We explicitly queried a predefined panel of 21 critical molecular signatures grouped by functional category (e.g., PB2 E627K, PB2 D701N, PB2 Q591K/G590S, PA T97I, NS-1 A53D/D53G, NS-1 D74N, NA-1 H275Y, PA I38T) to evaluate the pandemic potential of the Ecuadorian outbreak. Full marker annotations and literature references (Supplementary Table S5) are maintained in `config/critical_mutations_table_s5.csv`, and the grouped marker list is exported to `results/phylogeny/flu_mut/critical_markers.txt`.
 
   ```bash
   flumut -m <output_markers.tsv> -M <output_mutations.tsv> --relaxed <input.fasta>

@@ -115,10 +115,11 @@ build_segment_panels <- function(tree_path, segment_name, flu_tips_all, outliers
   y_max <- max(d$y, na.rm=TRUE)
   scale_y <- y_max * -0.015
   scale_len_top <- 0.005 # Fixed standard scale for top plot
-  scale_x_start_top <- x_max - scale_len_top - (x_max * 0.05) # Shifted a bit left
+  scale_x_center_top <- min(x_max * 0.72, x_max - (scale_len_top / 2) - (x_max * 0.05))
+  scale_x_start_top <- scale_x_center_top - (scale_len_top / 2)
   p_top <- p_top +
     annotate("segment", x = scale_x_start_top, xend = scale_x_start_top + scale_len_top, y = scale_y, yend = scale_y, linewidth = 1.2, color = "grey30") +
-    annotate("text", x = scale_x_start_top + (scale_len_top / 2), y = scale_y - (y_max * 0.035), label = paste(scale_len_top, "subs/site"), size = 6, color = "grey30")
+    annotate("text", x = scale_x_center_top, y = scale_y - (y_max * 0.035), label = paste(scale_len_top, "subs/site"), size = 6, color = "grey30")
 
 
 

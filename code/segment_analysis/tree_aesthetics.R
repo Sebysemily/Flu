@@ -16,9 +16,9 @@ flu_tip_shapes <- c(
 )
 
 flu_tip_labels <- c(
-  flu_costa    = "Ecuador (coastal)",
-  flu_andine   = "Ecuador (andine)",
-  flu_amazonia = "Ecuador (amazon)"
+  flu_costa    = "Ecuador (Coastal)",
+  flu_andine   = "Ecuador (Andean)",
+  flu_amazonia = "Ecuador (Amazonian)"
 )
 
 FLU_TIP_ROLES <- c("flu_costa", "flu_andine", "flu_sierra", "flu_amazonia")
@@ -73,9 +73,9 @@ panel_type_colors <- c(
 )
 
 panel_type_labels <- c(
-  flu_costa        = "Ecuador (coastal)",
-  flu_andine       = "Ecuador (andine)",
-  flu_amazonia     = "Ecuador (amazon)",
+  flu_costa        = "Ecuador (Coastal)",
+  flu_andine       = "Ecuador (Andean)",
+  flu_amazonia     = "Ecuador (Amazonian)",
   american_anchor  = "U.S.A",
   regional_context = "South America"
 )
